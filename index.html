@@ -55,18 +55,25 @@ body:has(#lang-en:checked) label[for=lang-en]{background:var(--gold);color:#000}
 
 /* ---- kurumsal segment sekmeleri (saf CSS, JavaScript yok) ---- */
 #seg-2w,#seg-3wp,#seg-3wc{position:absolute;opacity:0;pointer-events:none}
-.tabs{background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 6px rgba(11,37,69,.05)}
+.tabs{background:var(--navy);border-bottom:3px solid var(--gold);
+ box-shadow:0 2px 10px rgba(11,37,69,.22)}
 .tabs .in{max-width:2100px;margin:0 auto;padding:0 28px;display:flex;gap:0;flex-wrap:wrap}
-.tabs label{display:inline-flex;align-items:center;gap:9px;padding:16px 26px;cursor:pointer;
- font-size:14px;font-weight:800;letter-spacing:.6px;color:#5b6b7d;text-transform:uppercase;
+.tabs label{display:inline-flex;align-items:center;gap:10px;padding:17px 30px;cursor:pointer;
+ font-size:14.5px;font-weight:800;letter-spacing:.7px;color:#b9c9da;text-transform:uppercase;
  border-bottom:4px solid transparent;user-select:none;-webkit-user-select:none;
- transition:color .18s,background .18s,border-color .18s;white-space:nowrap}
-.tabs label:hover{color:var(--navy);background:#f5f8fb}
-.tabs .dot{width:11px;height:11px;border-radius:3px;flex-shrink:0}
-.tabs .d-s{background:var(--scoot)}.tabs .d-p{background:var(--pass)}.tabs .d-c{background:var(--cargo)}
+ transition:color .16s,background .16s,border-color .16s;white-space:nowrap;position:relative}
+.tabs label:hover{color:#fff;background:#1c406d}
+.tabs .dot{width:12px;height:12px;border-radius:3px;flex-shrink:0;opacity:.75;transition:opacity .16s}
+.tabs label:hover .dot{opacity:1}
+.tabs .d-s{background:#a07bd4}.tabs .d-p{background:#4ea8d4}.tabs .d-c{background:#4bbd90}
+/* seçili sekme: daha koyu zemin + altın çizgi + beyaz kalın yazı */
 body:has(#seg-2w:checked)  label[for=seg-2w],
 body:has(#seg-3wp:checked) label[for=seg-3wp],
-body:has(#seg-3wc:checked) label[for=seg-3wc]{color:var(--navy);background:#eef4fa;border-bottom-color:var(--gold)}
+body:has(#seg-3wc:checked) label[for=seg-3wc]{
+ color:#fff;background:#04152b;border-bottom-color:var(--gold);box-shadow:inset 0 2px 10px rgba(0,0,0,.35)}
+body:has(#seg-2w:checked)  label[for=seg-2w] .dot,
+body:has(#seg-3wp:checked) label[for=seg-3wp] .dot,
+body:has(#seg-3wc:checked) label[for=seg-3wc] .dot{opacity:1}
 
 .segment{display:none}
 body:has(#seg-2w:checked)  .s-2w,
@@ -92,14 +99,14 @@ body:has(#seg-3wc:checked) .s-3wc{display:block}
  overflow-x:auto;-webkit-overflow-scrolling:touch;box-shadow:0 2px 14px rgba(11,37,69,.06)}
 table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:1340px;table-layout:fixed}
 col.c-label{width:206px}
-table.cmp th,table.cmp td{padding:13px 13px;font-size:15px;text-align:center;
+table.cmp th,table.cmp td{padding:13px 13px;font-size:15px;font-weight:600;color:#10243d;text-align:center;
  vertical-align:middle;border-bottom:1px solid var(--grid);border-right:1px solid var(--grid)}
 table.cmp th:last-child,table.cmp td:last-child{border-right:none}
 table.cmp tr:last-child td{border-bottom:none}
-.lbl{position:sticky;left:0;z-index:3;background:#f7fafd;text-align:left !important;
- font-size:14px;font-weight:700;color:var(--navy);
+.lbl{position:sticky;left:0;z-index:3;background:#eef4fa;text-align:left !important;
+ font-size:14.5px;font-weight:800;color:#0b2545;
  border-right:2px solid #9fb3c8 !important;white-space:nowrap}
-.corner{z-index:5;background:#f0f4f9;font-size:12px;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+.corner{z-index:5;background:#e7eef6;font-size:12.5px;font-weight:800;letter-spacing:1px;color:#2b3f55;text-transform:uppercase}
 
 .row-photo th{background:linear-gradient(180deg,#f8fafc 0%,#eef3f8 100%);padding:14px 10px 10px}
 .photo-box{position:relative;height:158px;display:flex;align-items:center;justify-content:center;
@@ -115,9 +122,9 @@ table.cmp tr:last-child td{border-bottom:none}
  font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:5px;white-space:nowrap}
 
 .row-name th{background:#fff;padding:6px 10px 14px;border-bottom:2px solid #9fb3c8}
-.namelbl{background:#eef3f9 !important;font-size:13px;letter-spacing:.8px;text-transform:uppercase;border-bottom:2px solid #9fb3c8}
+.namelbl{background:#e7eef6 !important;font-size:13.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;border-bottom:2px solid #9fb3c8}
 .m-name{font-size:16px;font-weight:800;color:var(--navy);line-height:1.25}
-.m-brand{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px;margin-top:3px}
+.m-brand{font-size:11.5px;font-weight:700;color:#4a5b6e;text-transform:uppercase;letter-spacing:.7px;margin-top:3px}
 
 .row-price td{background:linear-gradient(180deg,#fffdf3 0%,#fdf7e0 100%);padding:13px 12px}
 .row-price .lbl{background:#fdf7e0;color:var(--gold-dk)}
@@ -132,15 +139,15 @@ tbody tr:nth-child(even):not(.row-price):not(.row-sales):not(.row-sales2):not(.r
 .yes{color:var(--green);font-weight:750}
 .no{color:var(--red);font-weight:750}
 
-.row-pos td{background:#f2faf5;vertical-align:top;padding:12px;border-top:2px solid #9fb3c8}
+.row-pos td{background:#f2faf5;vertical-align:top;padding:12px;border-top:2px solid #9fb3c8;color:#102a1c}
 .row-pos .lbl{background:#e4f4ea;color:var(--green);vertical-align:middle}
-.row-neg td{background:#fdf4f3;vertical-align:top;padding:12px}
+.row-neg td{background:#fdf4f3;vertical-align:top;padding:12px;color:#3a1714}
 .row-neg .lbl{background:#fae8e6;color:var(--red);vertical-align:middle}
-.feat{text-align:left !important;font-size:14px;line-height:1.55}
+.feat{text-align:left !important;font-size:15px;line-height:1.5;font-weight:650;color:#102a1c}
 ul.pl{list-style:none;padding:0;margin:0}
 ul.pl li{position:relative;padding-left:15px;margin-bottom:5px}
 ul.pl li:last-child{margin-bottom:0}
-ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%}
+ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%}
 .row-pos ul.pl li:before{background:var(--green)}
 .row-neg ul.pl li:before{background:var(--red)}
 
@@ -209,7 +216,7 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px
  .s-2w .m-name{font-size:7pt}.s-2w .m-brand{font-size:5.2pt}
  .s-2w .has-price{font-size:8pt}.s-2w .pnote{font-size:4.9pt}
  .s-2w .sales-cell strong{font-size:7.4pt}
- .s-2w .feat{font-size:5.6pt;line-height:1.18}
+ .s-2w .feat{font-size:5.6pt;line-height:1.18;font-weight:600}
  .s-2w ul.pl li{margin-bottom:0.5px;padding-left:7px}
  .s-2w col.c-label{width:98px}
 }
@@ -385,7 +392,7 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px
 <td>45 km/h</td>
 </tr>
 <tr class="row-pos"><td class="lbl">✅ <span class="tr">Pozitif Özellikler</span><span class="en">Strengths</span></td>
-<td class="feat"><span class="tr-b"><ul class="pl"><li>Tam metal gövde, IP67 su/toz direnci</li><li>Segmentin en uzun menzili (153 km)</li><li>Dokunmatik TFT ekran, navigasyon</li><li>Anahtarsız kullanım (key fob), geri vites</li><li>35 L bagaj hacmi</li></ul></span><span class="en-b"><ul class="pl"><li>Full metal body, IP67 water/dust resistance</li><li>Longest range in the segment (153 km)</li><li>Touchscreen TFT display with navigation</li><li>Keyless operation (key fob), reverse gear</li><li>35 L storage capacity</li></ul></span></td>
+<td class="feat"><span class="tr-b"><ul class="pl"><li>Tam metal gövde</li><li>Segmentin en uzun menzili (153 km)</li><li>Dokunmatik TFT ekran, navigasyon</li><li>Anahtarsız kullanım (key fob), geri vites</li><li>35 L bagaj hacmi</li></ul></span><span class="en-b"><ul class="pl"><li>Full metal body</li><li>Longest range in the segment (153 km)</li><li>Touchscreen TFT display, navigation</li><li>Keyless operation (key fob), reverse gear</li><li>35 L storage capacity</li></ul></span></td>
 <td class="feat"><span class="tr-b"><ul class="pl"><li>Segmentin en güçlü motoru (31.000 W) ve en yüksek hızı (120 km/h)</li><li>130 km menzil</li><li>10,25&quot; TFT ekran, BMW Connectivity</li><li>Anahtarsız kullanım, elektrikli geri vites</li><li>ABS, ASC, eCall standart</li></ul></span><span class="en-b"><ul class="pl"><li>Most powerful motor (31,000 W) and highest top speed (120 km/h) in the segment</li><li>130 km range</li><li>10.25&quot; TFT display, BMW Connectivity</li><li>Keyless ride, electric reverse gear</li><li>ABS, ASC and eCall as standard</li></ul></span></td>
 <td class="feat"><span class="tr-b"><ul class="pl"><li>Yamaha marka güveni</li><li>Çıkarılabilir batarya (evde şarj)</li><li>Hafif (90 kg, bataryasız)</li><li>B sınıfı ehliyetle kullanım</li><li>MyRide uygulaması</li></ul></span><span class="en-b"><ul class="pl"><li>Trusted Yamaha brand</li><li>Removable battery (charge at home)</li><li>Lightweight (90 kg, without battery)</li><li>Can be ridden on a class-B (car) licence</li><li>MyRide app</li></ul></span></td>
 <td class="feat"><span class="tr-b"><ul class="pl"><li>Güçlü orta motor (8640 W), 100 km/h</li><li>Çift batarya ile 124 km menzil</li><li>ABS + TCS, TFT ekran</li><li>Anahtarsız çalıştırma, geri vites</li><li>GPS takip, alarm, USB / Type-C</li></ul></span><span class="en-b"><ul class="pl"><li>Powerful mid-drive motor (8640 W), 100 km/h</li><li>124 km range with dual batteries</li><li>ABS + TCS, TFT display</li><li>Keyless start, reverse gear</li><li>GPS tracking, alarm, USB / Type-C</li></ul></span></td>
@@ -394,13 +401,13 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px
 <td class="feat"><span class="tr-b"><ul class="pl"><li>Honda marka güveni</li><li>Segmentin en düşük fiyatı (110.000 TL)</li><li>Çıkarılabilir batarya</li><li>Hafif (95 kg, batarya dahil)</li><li>Kombine fren, USB Type-A</li><li>2+2 yıl garanti</li></ul></span><span class="en-b"><ul class="pl"><li>Trusted Honda brand</li><li>Lowest price in the segment (110,000 TL)</li><li>Removable battery</li><li>Lightweight (95 kg, including battery)</li><li>Combined braking, USB Type-A</li><li>2+2 year warranty</li></ul></span></td>
 </tr>
 <tr class="row-neg"><td class="lbl">⚠️ <span class="tr">Negatif Özellikler</span><span class="en">Weaknesses</span></td>
-<td class="feat"><span class="tr-b"><ul class="pl"><li>Türkiye fiyatı ve satış başlangıcı belirsiz</li><li>Batarya sabit (çıkarılamaz)</li><li>Arka fren tambur</li><li>Maksimum hız BMW CE 04&#x27;ün altında</li></ul></span><span class="en-b"><ul class="pl"><li>Turkish price and launch date not yet announced</li><li>Fixed battery (not removable)</li><li>Drum rear brake</li><li>Top speed below the BMW CE 04</li></ul></span></td>
+<td class="feat"><span class="tr-b"><ul class="pl"><li>Batarya sabit (çıkarılamaz)</li><li>Arka fren tambur</li><li>Maksimum hız BMW CE 04&#x27;ün altında</li></ul></span><span class="en-b"><ul class="pl"><li>Fixed battery (not removable)</li><li>Drum rear brake</li><li>Top speed below the BMW CE 04</li></ul></span></td>
 <td class="feat"><span class="tr-b"><ul class="pl"><li>Segmentin en yüksek fiyatı</li><li>Ağır (231 kg)</li><li>Batarya çıkarılamaz</li><li>Standart şarj 4 saatten uzun</li></ul></span><span class="en-b"><ul class="pl"><li>Highest price in the segment</li><li>Heavy (231 kg)</li><li>Battery not removable</li><li>Standard charging takes more than 4 hours</li></ul></span></td>
 <td class="feat"><span class="tr-b"><ul class="pl"><li>Tek bataryayla menzil kısa (37 km)</li><li>Maksimum hız düşük (45 km/h)</li><li>Hızlı şarj yok, tam şarj 8 saat</li><li>Düşük güç</li></ul></span><span class="en-b"><ul class="pl"><li>Short range on a single battery (37 km)</li><li>Low top speed (45 km/h)</li><li>No fast charging; a full charge takes 8 hours</li><li>Low power</li></ul></span></td>
 <td class="feat"><span class="tr-b"><ul class="pl"><li>Şarj süresi uzun (≈ 5,5 saat / batarya)</li><li>Ağır (104 kg, bataryasız)</li><li>Satış adedi düşük (2025: 11, 2026: 0)</li></ul></span><span class="en-b"><ul class="pl"><li>Long charging time (≈ 5.5 hours per battery)</li><li>Heavy (104 kg, without battery)</li><li>Low sales (2025: 11, 2026: 0)</li></ul></span></td>
-<td class="feat"><span class="tr-b"><ul class="pl"><li>Tek bataryayla menzil kısa (70 km)</li><li>SK3 Plus&#x27;tan düşük güç ve hız</li><li>2 bataryalı versiyon pahalı (189.900 TL)</li><li>Ağır</li></ul></span><span class="en-b"><ul class="pl"><li>Short range on a single battery (70 km)</li><li>Lower power and speed than the SK3 Plus</li><li>Dual-battery version is expensive (189,900 TL)</li><li>Heavy</li></ul></span></td>
+<td class="feat"><span class="tr-b"><ul class="pl"><li>Tek bataryayla menzil kısa (70 km)</li></ul></span><span class="en-b"><ul class="pl"><li>Short range on a single battery (70 km)</li></ul></span></td>
 <td class="feat"><span class="tr-b"><ul class="pl"><li>Düşük hız ve güç (60 km/h, 2000 W)</li><li>2025 ve 2026&#x27;da satış yok</li><li>Honda EVP1&#x27;den daha pahalı</li></ul></span><span class="en-b"><ul class="pl"><li>Low speed and power (60 km/h, 2000 W)</li><li>No sales in 2025 or 2026</li><li>More expensive than the Honda EVP1</li></ul></span></td>
-<td class="feat"><span class="tr-b"><ul class="pl"><li>Kısa menzil (41 km)</li><li>Düşük hız ve güç (45 km/h, 1700 W)</li><li>2026&#x27;da satış yok</li></ul></span><span class="en-b"><ul class="pl"><li>Short range (41 km)</li><li>Low speed and power (45 km/h, 1700 W)</li><li>No sales in 2026</li></ul></span></td>
+<td class="feat"><span class="tr-b"><ul class="pl"><li>Kısa menzil (41 km)</li><li>Düşük hız ve güç (45 km/h, 1700 W)</li><li>2026&#x27;da stok gelmedi</li></ul></span><span class="en-b"><ul class="pl"><li>Short range (41 km)</li><li>Low speed and power (45 km/h, 1700 W)</li><li>No stock arrived in 2026</li></ul></span></td>
 </tr>
 </tbody></table></div>
 </section>
