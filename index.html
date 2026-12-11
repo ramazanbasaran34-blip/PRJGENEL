@@ -36,7 +36,8 @@ body:has(#lang-en:checked) .tr-b{display:none}
 
 .tabs .in{flex-wrap:nowrap}
 .tabset{display:grid;grid-template-rows:repeat(2,auto);grid-auto-flow:column;
- grid-auto-columns:auto;justify-content:center;align-items:stretch}
+ grid-auto-columns:auto;justify-content:center;align-items:stretch;
+ column-gap:18px;row-gap:2px}
 .tabspacer{min-width:0}
 .tabtools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;
  justify-self:end;align-self:center;padding:0 0 0 14px}
@@ -60,8 +61,8 @@ body:has(#lang-en:checked) .tabtools .lang label[for=lang-en]{background:var(--g
  box-shadow:0 2px 8px rgba(11,37,69,.08)}
 .tabs .in{max-width:2100px;margin:0 auto;padding:0 20px;display:grid;
  grid-template-columns:1fr auto 1fr;align-items:center;gap:0}
-.tabs label{display:inline-flex;align-items:center;justify-content:center;gap:6px;
- padding:8px 12px;cursor:pointer;
+.tabs label{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;
+ padding:8px 10px;cursor:pointer;border-radius:6px 6px 0 0;
  font-size:12.5px;font-weight:800;letter-spacing:.2px;color:#2e4259;text-transform:uppercase;
  border-bottom:4px solid transparent;user-select:none;-webkit-user-select:none;
  transition:color .16s,background .16s,border-color .16s;white-space:nowrap}
@@ -144,6 +145,8 @@ table.cmp tr:last-child td{border-bottom:none}
 .lbl{position:sticky;left:0;z-index:3;background:#eef4fa;text-align:left !important;
  font-size:14.5px;font-weight:800;color:#0b2545;
  border-right:2px solid #9fb3c8 !important;white-space:normal;overflow-wrap:break-word;hyphens:none}
+.lmain,.lsub{white-space:nowrap}
+.lsub{display:inline-block;font-size:.84em;font-weight:700;color:#364c63;margin-top:1px}
 .corner{z-index:6;background:#e7eef6;font-size:12.5px;font-weight:800;letter-spacing:1px;color:#2b3f55;text-transform:uppercase}
 
 .row-photo th{background:linear-gradient(180deg,#f8fafc 0%,#eef3f8 100%);padding:14px 10px 10px;
@@ -388,7 +391,7 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td class="price-cell has-price"><span class="tr">80.000 TL</span><span class="en">80,000 TL</span></td>
 <td class="price-cell has-price"><span class="tr">165.000 TL</span><span class="en">165,000 TL</span></td>
 </tr>
-<tr class="row-sales"><td class="lbl">📊 <span class="tr">2026 Satış Adedi (10 Ay)</span><span class="en">2026 Sales Units (10 Months)</span></td>
+<tr class="row-sales"><td class="lbl">📊 <span class="tr"><span class="lmain">2026 Satış Adedi</span><br><span class="lsub">(10 Ay)</span></span><span class="en"><span class="lmain">2026 Sales Units</span><br><span class="lsub">(10 Months)</span></span></td>
 <td class="sales-cell dim"><span class="tr">Henüz yok</span><span class="en">Not yet available</span></td>
 <td class="sales-cell"><strong><span class="tr">1.785</span><span class="en">1,785</span></strong></td>
 <td class="sales-cell"><strong><span class="tr">1.394</span><span class="en">1,394</span></strong></td>
@@ -521,7 +524,7 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td class="price-cell has-price"><span class="tr">120.000 TL</span><span class="en">120,000 TL</span></td>
 <td class="price-cell has-price"><span class="tr">134.000 TL</span><span class="en">134,000 TL</span></td>
 </tr>
-<tr class="row-sales"><td class="lbl">📊 <span class="tr">2026 Satış Adedi (10 Ay)</span><span class="en">2026 Sales Units (10 Months)</span></td>
+<tr class="row-sales"><td class="lbl">📊 <span class="tr"><span class="lmain">2026 Satış Adedi</span><br><span class="lsub">(10 Ay)</span></span><span class="en"><span class="lmain">2026 Sales Units</span><br><span class="lsub">(10 Months)</span></span></td>
 <td class="sales-cell dim"><span class="tr">Henüz yok</span><span class="en">Not yet available</span></td>
 <td class="sales-cell"><strong><span class="tr">2.415</span><span class="en">2,415</span></strong></td>
 <td class="sales-cell"><strong><span class="tr">1.464</span><span class="en">1,464</span></strong></td>
@@ -645,7 +648,7 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td class="price-cell has-price"><span class="tr">160.000 TL</span><span class="en">160,000 TL</span></td>
 <td class="price-cell has-price"><span class="tr">380.000 TL</span><span class="en">380,000 TL</span></td>
 </tr>
-<tr class="row-sales"><td class="lbl">📊 <span class="tr">2026 Satış Adedi (10 Ay)</span><span class="en">2026 Sales Units (10 Months)</span></td>
+<tr class="row-sales"><td class="lbl">📊 <span class="tr"><span class="lmain">2026 Satış Adedi</span><br><span class="lsub">(10 Ay)</span></span><span class="en"><span class="lmain">2026 Sales Units</span><br><span class="lsub">(10 Months)</span></span></td>
 <td class="sales-cell dim"><span class="tr">Henüz yok</span><span class="en">Not yet available</span></td>
 <td class="sales-cell"><strong><span class="tr">433</span><span class="en">433</span></strong></td>
 <td class="sales-cell"><strong><span class="tr">742</span><span class="en">742</span></strong></td>
@@ -733,7 +736,7 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td class="price-cell has-price"><span class="tr">275.000 TL</span><span class="en">275,000 TL</span></td>
 <td class="price-cell has-price"><span class="tr">320.000 TL</span><span class="en">320,000 TL</span></td>
 </tr>
-<tr class="row-sales"><td class="lbl">📊 <span class="tr">2026 Satış Adedi (10 Ay)</span><span class="en">2026 Sales Units (10 Months)</span></td>
+<tr class="row-sales"><td class="lbl">📊 <span class="tr"><span class="lmain">2026 Satış Adedi</span><br><span class="lsub">(10 Ay)</span></span><span class="en"><span class="lmain">2026 Sales Units</span><br><span class="lsub">(10 Months)</span></span></td>
 <td class="sales-cell dim"><span class="tr">Henüz yok</span><span class="en">Not yet available</span></td>
 <td class="sales-cell"><strong><span class="tr">113</span><span class="en">113</span></strong></td>
 <td class="sales-cell"><strong><span class="tr">79</span><span class="en">79</span></strong></td>
@@ -827,7 +830,7 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td class="price-cell has-price"><span class="tr">150.000 TL</span><span class="en">150,000 TL</span></td>
 <td class="price-cell has-price"><span class="tr">110.000 TL</span><span class="en">110,000 TL</span></td>
 </tr>
-<tr class="row-sales"><td class="lbl">📊 <span class="tr">2026 Satış Adedi (10 Ay)</span><span class="en">2026 Sales Units (10 Months)</span></td>
+<tr class="row-sales"><td class="lbl">📊 <span class="tr"><span class="lmain">2026 Satış Adedi</span><br><span class="lsub">(10 Ay)</span></span><span class="en"><span class="lmain">2026 Sales Units</span><br><span class="lsub">(10 Months)</span></span></td>
 <td class="sales-cell dim"><span class="tr">Henüz yok</span><span class="en">Not yet available</span></td>
 <td class="sales-cell"><strong><span class="tr">87</span><span class="en">87</span></strong></td>
 <td class="sales-cell"><strong><span class="tr">75</span><span class="en">75</span></strong></td>
@@ -945,7 +948,7 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td class="price-cell has-price"><span class="tr">50.000 TL</span><span class="en">50,000 TL</span></td>
 <td class="price-cell has-price"><span class="tr">55.000 TL</span><span class="en">55,000 TL</span></td>
 </tr>
-<tr class="row-sales"><td class="lbl">📊 <span class="tr">2026 Satış Adedi (10 Ay)</span><span class="en">2026 Sales Units (10 Months)</span></td>
+<tr class="row-sales"><td class="lbl">📊 <span class="tr"><span class="lmain">2026 Satış Adedi</span><br><span class="lsub">(10 Ay)</span></span><span class="en"><span class="lmain">2026 Sales Units</span><br><span class="lsub">(10 Months)</span></span></td>
 <td class="sales-cell dim"><span class="tr">Henüz yok</span><span class="en">Not yet available</span></td>
 <td class="sales-cell"><strong><span class="tr">1.122</span><span class="en">1,122</span></strong></td>
 <td class="sales-cell"><strong><span class="tr">2.286</span><span class="en">2,286</span></strong></td>
