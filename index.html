@@ -39,18 +39,19 @@ body:has(#lang-en:checked) .tr-b{display:none}
  grid-auto-columns:auto;justify-content:center;align-items:stretch;
  column-gap:18px;row-gap:2px}
 .tabspacer{min-width:0}
-.tabtools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;
- justify-self:end;align-self:center;padding:0 0 0 14px}
-.tabtools a,.tabtools button{display:inline-flex;align-items:center;gap:4px;background:#fff;
- border:1px solid #cfdae6;border-radius:6px;padding:3px 7px;font:inherit;font-size:10px;
+.tabtools{display:flex;flex-direction:column;align-items:flex-end;gap:3px;
+ justify-self:end;align-self:center;padding:0 0 0 16px}
+.tt-row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap}
+.tabtools a,.tabtools button{display:inline-flex;align-items:center;gap:6px;background:#fff;
+ border:1px solid #cfdae6;border-radius:7px;padding:7px 11px;font:inherit;font-size:12.5px;
  font-weight:700;color:#14314f;text-decoration:none;cursor:pointer;white-space:nowrap;
  transition:background .16s,border-color .16s}
 .tabtools a:hover,.tabtools button:hover{background:#e8f0f8;border-color:#9fb7cd}
-.date-chip{font-size:10px;color:#1a2332;background:#fff;border:1px solid #cfdae6;
- padding:3px 7px;border-radius:6px;white-space:nowrap;font-weight:700}
+.date-chip{font-size:12.5px;color:#1a2332;background:#fff;border:1px solid #cfdae6;
+ padding:7px 11px;border-radius:7px;white-space:nowrap;font-weight:700}
 .date-chip strong{color:var(--gold-dk);font-weight:800}
-.lang{display:inline-flex;background:#fff;border:1px solid #cfdae6;border-radius:999px;padding:2px}
-.tabtools .lang label{padding:3px 7px;border-radius:999px;cursor:pointer;font-size:9.5px;font-weight:800;
+.lang{display:inline-flex;background:#fff;border:1px solid #cfdae6;border-radius:999px;padding:2px;flex-shrink:0}
+.tabtools .lang label{padding:6px 12px;border-radius:999px;cursor:pointer;font-size:12.5px;font-weight:800;
  color:#415365;user-select:none;-webkit-user-select:none;transition:background .18s,color .18s;
  border-bottom:none;text-transform:none;letter-spacing:0}
 .tabtools .lang label:hover{color:#000;background:transparent}
@@ -210,7 +211,7 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 .plink:hover{background:var(--navy-2)}
 .dom{font-size:11.5px;color:var(--muted);margin-top:5px;word-break:break-all}
 
-@media(max-width:1320px){
+@media(max-width:1370px){
  .tabs .in{grid-template-columns:1fr}
  .tabspacer{display:none}
  .tabtools{justify-self:center;padding:0 0 8px;justify-content:center}
@@ -335,14 +336,18 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
   <label for="seg-2wl"><span class="dot d-l"></span><span class="tr">2W ELEKTRİKLİ ORTA VE ALT SINIF SCOOTER</span><span class="en">2W ELECTRIC MID &amp; ENTRY-LEVEL SCOOTER</span></label>
   </div>
   <div class="tabtools">
-    <span class="date-chip">📅 <strong>11.12.2026</strong></span>
-    <a href="2W_3W_4W_EV_PAZAR_RAPORU_11.12.2026.xlsx" download><span>📊</span><span class="tr">Excel</span><span class="en">Excel</span></a>
-    <a href="index.html" download="2W_3W_4W_EV_Market_Benchmark.html"><span>💾</span><span class="tr">HTML</span><span class="en">HTML</span></a>
-    <button type="button" onclick="window.print()"><span>🖨️</span><span class="tr">Yazdır</span><span class="en">Print</span></button>
-    <span class="lang">
-      <label for="lang-tr">🇹🇷 TR</label>
-      <label for="lang-en">🇬🇧 EN</label>
-    </span>
+    <div class="tt-row">
+      <span class="date-chip">📅 <strong>11.12.2026</strong></span>
+      <a href="2W_3W_4W_EV_PAZAR_RAPORU_11.12.2026.xlsx" download><span>📊</span><span class="tr">Excel</span><span class="en">Excel</span></a>
+      <a href="index.html" download="2W_3W_4W_EV_Market_Benchmark.html"><span>💾</span><span class="tr">HTML</span><span class="en">HTML</span></a>
+    </div>
+    <div class="tt-row">
+      <button type="button" onclick="window.print()"><span>🖨️</span><span class="tr">Yazdır</span><span class="en">Print</span></button>
+      <span class="lang">
+        <label for="lang-tr">🇹🇷 TR</label>
+        <label for="lang-en">🇬🇧 EN</label>
+      </span>
+    </div>
   </div>
 </div></nav>
 
