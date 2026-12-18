@@ -100,12 +100,16 @@ body:has(#seg-dul:checked) .s-dul{display:block}
 
 .page{max-width:2100px;margin:0 auto;padding:9px 20px 0}
 .nolink{font-size:11px;font-weight:800;color:var(--muted);font-style:italic}
-.segnote{margin:12px 0 18px;background:#f4f7fb;border:1px solid var(--line);
- border-left:5px solid var(--navy);border-radius:8px;padding:11px 16px}
-.segnote .sn-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:9px 26px}
-.segnote h4{margin:0 0 3px;font-size:11px;font-weight:900;letter-spacing:.6px;
- color:var(--navy);text-transform:uppercase}
-.segnote p{margin:0;font-size:11.5px;line-height:1.42;color:#2b3a4d;font-weight:600}
+.segnote{margin:12px 0 18px;background:#fdecea;border:1px solid #e9a79f;
+ border-left:5px solid #b4231a;border-radius:8px;padding:10px 16px;color:#9e1b13}
+.segnote .sn-lead{padding-bottom:7px}
+.segnote .sn-sub{margin:0 0 7px;padding-top:7px;border-top:1px dashed #e2958b;
+ font-size:11px;font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:#b4231a}
+.segnote .sn-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 26px}
+.segnote h4{margin:0 0 3px;font-size:11.5px;font-weight:900;letter-spacing:.6px;
+ color:#b4231a;text-transform:uppercase}
+.segnote p{margin:0;font-size:11.5px;line-height:1.45;color:#9e1b13;font-weight:700}
+.segnote .sn-lead p{font-size:12px}
 .warnnote{background:#fdecea;border:1px solid #e9a79f;border-left:5px solid #b4231a;
  border-radius:7px;padding:6px 12px;color:#9e1b13;display:flex;align-items:center;gap:12px}
 .nocaps{text-transform:none}
@@ -336,9 +340,11 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
  .s-dul ul.pl li{margin-bottom:0.5px;padding-left:7px}
  .s-dul col.c-label{width:104px}
  .segnote{margin:6px 0 0;padding:5px 9px;border-left-width:3px;break-inside:avoid}
- .segnote .sn-in{grid-template-columns:repeat(4,1fr);gap:3px 12px}
+ .segnote .sn-in{grid-template-columns:repeat(3,1fr);gap:3px 12px}
+ .segnote .sn-lead{padding-bottom:3px}
+ .segnote .sn-sub{margin:0 0 3px;padding-top:3px;font-size:6pt;letter-spacing:.3px}
  .segnote h4{font-size:6.4pt;margin-bottom:1px}
- .segnote p{font-size:6.2pt;line-height:1.26}
+ .segnote p,.segnote .sn-lead p{font-size:6.2pt;line-height:1.26}
 }
 </style>
 </head>
@@ -1176,12 +1182,15 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td><a class="plink" href="https://www.gasgas.com/models/supermoto/sm-700-2024"><span class="tr">Ürün Sayfası →</span><span class="en">Product Page →</span></a><div class="dom">gasgas.com</div></td>
 </tr>
 </tbody></table></div>
-  <section class="segnote"><div class="sn-in">
-<div class="sn-item"><h4><span class="tr">SUPERMOTO SINIFININ TANIMI</span><span class="en">DEFINITION OF THE SUPERMOTO CLASS</span></h4><p><span class="tr">Asfalt yolda kullanılan, 17 inç jantlara sahip, çok çevik, hafif, yüksek gövdeli, geniş gidonlu, asfalt lastikli sportif motosiklet sınıfıdır.</span><span class="en">A sporty motorcycle class for asphalt use: highly agile, light, tall-bodied, with wide handlebars, 17-inch wheels and road tyres.</span></p></div>
+  <section class="segnote">
+<div class="sn-lead"><h4><span class="tr">SUPERMOTO SINIFININ TANIMI</span><span class="en">DEFINITION OF THE SUPERMOTO CLASS</span></h4><p><span class="tr">Asfalt yolda kullanılan, çok çevik, 17 inç jantlara sahip, hafif, yüksek gövdeli, geniş gidonlu, asfalt lastikli sport motosiklet sınıfıdır.</span><span class="en">A sport motorcycle class used on asphalt: highly agile, light, tall-bodied, with wide handlebars, 17-inch wheels and road tyres.</span></p></div>
+<div class="sn-sub"><span class="tr">SUPERMOTO'YA EN YAKIN GÖRÜNEN AMA FARKLI OLAN SINIFLAR VE ÖZELLİKLERİ</span><span class="en">THE CLASSES THAT LOOK CLOSEST TO SUPERMOTO BUT DIFFER FROM IT, AND THEIR FEATURES</span></div>
+<div class="sn-in">
 <div class="sn-item"><h4><span class="tr">SUPERMOTO</span><span class="en">SUPERMOTO</span></h4><p><span class="tr">Asfalt odaklı, enduro kökenli sportif motosiklet. Yüksek gövde, uzun süspansiyon, geniş gidon ve genellikle 17 inç asfalt lastikli jantlar.</span><span class="en">Asphalt-focused sporty motorcycle with enduro roots. Tall body, long-travel suspension, wide handlebars and usually 17-inch wheels with road tyres.</span></p></div>
 <div class="sn-item"><h4><span class="tr">NAKED SPORT</span><span class="en">NAKED SPORT</span></h4><p><span class="tr">Asfalt odaklı, grenajsız veya sınırlı grenajlı, güçlü motorlu motosiklet. Daha alçak gövde, yol odaklı şasi ve daha kısa süspansiyon.</span><span class="en">Asphalt-focused motorcycle with a powerful engine and little or no fairing. Lower body, road-oriented chassis and shorter suspension travel.</span></p></div>
 <div class="sn-item"><h4><span class="tr">ENDURO</span><span class="en">ENDURO</span></h4><p><span class="tr">Arazi odaklı, hafif ve yüksek motosiklet. Uzun süspansiyon, 21 inç ön ve genellikle 18 inç arka jant, dişli lastikler.</span><span class="en">Off-road focused, light and tall motorcycle. Long-travel suspension, 21-inch front and usually 18-inch rear wheel, knobby tyres.</span></p></div>
-</div></section>
+</div>
+</section>
 </section>
 
 <section class="segment s-dul">
@@ -1355,10 +1364,9 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td><a class="plink" href="https://www.vogeturkiye.com.tr/modeller/250-gy/"><span class="tr">Ürün Sayfası →</span><span class="en">Product Page →</span></a><div class="dom">vogeturkiye.com.tr</div></td>
 </tr>
 </tbody></table></div>
-  <section class="segnote"><div class="sn-in">
-<div class="sn-item"><h4><span class="tr">DUAL SINIFININ TANIMI</span><span class="en">DEFINITION OF THE DUAL CLASS</span></h4><p><span class="tr">Türkiye'de hem asfalt yolda hem de arazide kullanılabilen çok amaçlı motosiklet sınıfıdır. Çok amaçlı olduğu için birçok sınıfa hitap eder; enduro ya da dual olarak da adlandırılabilir.</span><span class="en">A multi-purpose class used in Türkiye both on asphalt and off-road. Because it is versatile it appeals to several classes; it is also referred to as enduro or dual.</span></p></div>
-<div class="sn-item"><h4><span class="tr">PAZARIN YAPISI</span><span class="en">STRUCTURE OF THE MARKET</span></h4><p><span class="tr">Bu sınıfta HERO X PULSE 200 uzun yıllardır lider konumdadır. Bazı modeller araziye daha yakın bir tasarımla üretilse de aynı kullanım amacına sahip müşteriler tarafından tercih edilmektedir.</span><span class="en">The HERO X PULSE 200 has led this class for many years. Although some models are designed to lean further towards off-road use, they are chosen by customers with the same purpose in mind.</span></p></div>
-</div></section>
+  <section class="segnote">
+<div class="sn-lead"><h4><span class="tr">DUAL SINIFININ TANIMI</span><span class="en">DEFINITION OF THE DUAL CLASS</span></h4><p><span class="tr">Türkiye'de hem asfalt yolda hem de arazide kullanılabilen çok amaçlı dual sınıfı motosikletler, çok amaçlı olduğu için birçok sınıfa hitap ediyor. Enduro ya da dual olarak da isimlendirilebilir. Bu sınıfta HERO XPULSE 200 uzun yıllardır lider konumdadır. Bazı modelleri biraz daha araziye yakın tasarımla üretilse de aynı kullanım amacına sahip müşteriler tarafından tercih edilmektedir.</span><span class="en">Multi-purpose dual-class motorcycles, usable in Türkiye both on asphalt and off-road, appeal to several classes because of their versatility. They may also be called enduro or dual. The HERO XPULSE 200 has led this class for many years. Although some models are built with a design that leans further towards off-road use, they are chosen by customers with the same purpose in mind.</span></p></div>
+</section>
 </section>
 
 </body>
