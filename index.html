@@ -9,7 +9,7 @@
 :root{--navy:#0b2545;--navy-2:#13315c;--gold:#c9a227;--gold-dk:#8a6d0e;
  --bg:#eef2f7;--ink:#15202e;--muted:#64748b;--line:#dde5ee;--grid:#c7d4e2;
  --pass:#13668a;--cargo:#1d4e3f;--scoot:#6b3fa0;--green:#1a7f4b;--red:#b4453a;
- --photoH:185px}
+ --photoH:185px;--chrome:175px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -66,8 +66,9 @@ body:has(#lang-en:checked) .tabtools .lang label[for=lang-en]{background:var(--g
  padding:8px 10px;cursor:pointer;border-radius:6px 6px 0 0;
  font-size:12.5px;font-weight:800;letter-spacing:.2px;color:#2e4259;text-transform:uppercase;
  border-bottom:4px solid transparent;user-select:none;-webkit-user-select:none;
- transition:color .16s,background .16s,border-color .16s;white-space:nowrap}
-.tabs label:hover{color:#0b2545;background:#dde8f3}
+ transition:color .16s,background .16s,border-color .16s,transform .16s;white-space:nowrap;
+ transform-origin:center}
+.tabs label:hover{color:#0b2545;background:#dde8f3;transform:scale(1.09);z-index:2;position:relative}
 .tabs .dot{width:9px;height:9px;border-radius:2px;flex-shrink:0}
 .tabs .d-s{background:var(--scoot)}.tabs .d-l{background:#c2762a}.tabs .d-fp{background:#1c6e8c}.tabs .d-fc{background:#2f7d5a}.tabs .d-p{background:var(--pass)}.tabs .d-c{background:var(--cargo)}
 .tabs .d-sm{background:#a33232}.tabs .d-du{background:#4a5d23}
@@ -77,8 +78,10 @@ body:has(#seg-3wp:checked) label[for=seg-3wp],
 body:has(#seg-3wc:checked) label[for=seg-3wc],
 body:has(#seg-4wp:checked) label[for=seg-4wp],
 body:has(#seg-4wc:checked) label[for=seg-4wc],
-body:has(#seg-2wl:checked) label[for=seg-2wl]{
- color:#fff;background:var(--navy);border-bottom-color:var(--gold)}
+body:has(#seg-2wl:checked) label[for=seg-2wl],
+body:has(#seg-smt:checked) label[for=seg-smt],
+body:has(#seg-dul:checked) label[for=seg-dul]{
+ color:#fff;background:#b4231a;border-bottom-color:#7d160f}
 body:has(#seg-2w:checked)  label[for=seg-2w] .dot,
 body:has(#seg-3wp:checked) label[for=seg-3wp] .dot,
 body:has(#seg-3wc:checked) label[for=seg-3wc] .dot,
@@ -96,7 +99,10 @@ body:has(#seg-4wc:checked) .s-4wc,
 body:has(#seg-3wp:checked) .s-3wp,
 body:has(#seg-3wc:checked) .s-3wc,
 body:has(#seg-smt:checked) .s-smt,
-body:has(#seg-dul:checked) .s-dul{display:block}
+body:has(#seg-dul:checked) .s-dul{display:flex}
+.segment{flex-direction:column;height:calc(100vh - var(--chrome));min-height:380px;padding-bottom:0}
+.segment .table-wrap{flex:1 1 auto;min-height:0;max-height:none}
+.segment .warnnote,.segment .segnote{flex:0 0 auto;margin:auto 0 10px;align-self:stretch}
 
 .page{max-width:2100px;margin:0 auto;padding:9px 20px 0}
 .nolink{font-size:11px;font-weight:800;color:var(--muted);font-style:italic}
@@ -142,7 +148,7 @@ body:has(#seg-dul:checked) .warnnote{display:none}
 td.price-cell.multi{text-align:left}
 
 .segment{max-width:2100px;margin:0 auto;padding:14px 20px}
-.segment:last-of-type{padding-bottom:40px}
+.segment:last-of-type{padding-bottom:14px}
 .seg-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;flex-wrap:wrap}
 .seg-bar{width:4px;height:18px;border-radius:2px}
 .seg-bar.p{background:var(--pass)}.seg-bar.c{background:var(--cargo)}.seg-bar.s{background:var(--scoot)}.seg-bar.l{background:#c2762a}.seg-bar.fp{background:#1c6e8c}.seg-bar.fc{background:#2f7d5a}.seg-bar.sm{background:#a33232}.seg-bar.du{background:#4a5d23}
@@ -153,7 +159,7 @@ td.price-cell.multi{text-align:left}
 .seg-n{margin-left:auto;font-size:11.5px;color:var(--muted)}
 
 .table-wrap{background:#fff;border:1px solid var(--grid);border-radius:14px;
- overflow:auto;max-height:calc(100vh - 282px);
+ overflow:auto;
  -webkit-overflow-scrolling:touch;box-shadow:0 2px 14px rgba(11,37,69,.06)}
 table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:1340px;table-layout:fixed}
 col.c-label{width:218px}
@@ -189,6 +195,8 @@ table.cmp tr:last-child td{border-bottom:none}
  text-transform:uppercase;border-bottom:2px solid #9fb3c8;position:sticky;left:0;
  top:var(--photoH);z-index:7}
 .m-name{font-size:15px;font-weight:800;color:var(--navy);line-height:1.2}
+.s-smt .m-name,.s-dul .m-name{font-size:12.5px;letter-spacing:.1px}
+.s-dul .m-name{font-size:11.5px}
 .m-brand{font-size:11.5px;font-weight:700;color:#4a5b6e;text-transform:uppercase;letter-spacing:.7px;margin-top:3px}
 
 .row-price td{background:linear-gradient(180deg,#fffdf3 0%,#fdf7e0 100%);padding:13px 12px}
@@ -282,7 +290,8 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
  .segment.pg{page-break-after:always;break-after:page}
  .seg-head{margin-bottom:3px;gap:7px}.seg-bar{height:15px}
  .seg-title{font-size:10pt}.seg-tag{font-size:7.5pt;padding:3px 8px}
- .table-wrap{overflow:visible !important;max-height:none !important;box-shadow:none;border:1px solid #9fb3c8;border-radius:6px}
+ .segment{height:auto !important;display:block !important}
+ .table-wrap{overflow:visible !important;max-height:none !important;flex:none !important;box-shadow:none;border:1px solid #9fb3c8;border-radius:6px}
  .row-name th,.namelbl,.row-photo th,.row-photo th.corner{position:static !important;box-shadow:none !important}
  table.cmp{min-width:0 !important;width:100%}
  col.c-label{width:112px}
@@ -398,24 +407,7 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
   </div>
 </div></nav>
 
-<div class="page">
-  <div class="warnnote">
-    <div class="wn-head">⚠ <span class="tr">ÖNEMLİ NOTLAR</span><span class="en">IMPORTANT NOTES</span></div>
-    <ul>
-      <li><span class="tr">MOTOR GÜCÜ (WATT) DEĞERLERİ OLDUĞUNDAN DAHA KÜÇÜK YAZILMAKTADIR. ÇİN GRUBUNDA MOTOR GÜÇLERİ DEĞİŞKENDİR.</span><span class="en">MOTOR POWER (WATT) FIGURES ARE STATED LOWER THAN THEY ACTUALLY ARE. IN THE CHINESE GROUP, MOTOR OUTPUTS VARY.</span></li>
-      <li><span class="tr">KALİTE VE KAPASİTEYE GÖRE 25.000–66.000 TL ÖDEME YAPILARAK KURŞUN ASİT AKÜ YERİNE LFP (<span class="nocaps">LiFePO₄</span>) BATARYA ALINABİLMEKTEDİR.</span><span class="en">FOR A PAYMENT OF 25,000–66,000 TL DEPENDING ON QUALITY AND CAPACITY, AN LFP (<span class="nocaps">LiFePO₄</span>) BATTERY CAN BE FITTED INSTEAD OF THE LEAD-ACID BATTERY.</span></li>
-      <li class="n-cargo"><span class="tr">TAŞIMA KAPASİTESİ DEĞERLERİ DÜŞÜK YAZILMAKTA, ANCAK KULLANICILAR GENELLİKLE İKİ KAT FAZLA YÜK TAŞIMAKTADIR.</span><span class="en">LOAD CAPACITY FIGURES ARE STATED LOW, BUT USERS TYPICALLY CARRY TWICE AS MUCH.</span></li>
-    </ul>
-  </div>
-</div>
-
 <section class="segment s-3wp pg">
-  <div class="seg-head">
-    <div class="seg-bar p"></div>
-    <div class="seg-title"><span class="tr">3W ELEKTRİKLİ YOLCU SEGMENTİ</span><span class="en">3W ELECTRIC PASSENGER SEGMENT</span></div>
-    <span class="seg-tag p">3W Passenger EV</span>
-    <div class="seg-n">6 <span class="tr">model yan yana</span><span class="en">models side by side</span></div>
-  </div>
   <div class="table-wrap"><table class="cmp">
 <colgroup><col class="c-label"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"></colgroup>
 <thead><tr class="row-photo">
@@ -540,15 +532,17 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td><a class="plink" href="https://rebatmotor.com/su6/"><span class="tr">Ürün Sayfası →</span><span class="en">Product Page →</span></a><div class="dom">rebatmotor.com</div></td>
 </tr>
 </tbody></table></div>
+  <div class="warnnote">
+    <div class="wn-head">⚠ <span class="tr">ÖNEMLİ NOTLAR</span><span class="en">IMPORTANT NOTES</span></div>
+    <ul>
+      <li><span class="tr">MOTOR GÜCÜ (WATT) DEĞERLERİ OLDUĞUNDAN DAHA KÜÇÜK YAZILMAKTADIR. ÇİN GRUBUNDA MOTOR GÜÇLERİ DEĞİŞKENDİR.</span><span class="en">MOTOR POWER (WATT) FIGURES ARE STATED LOWER THAN THEY ACTUALLY ARE. IN THE CHINESE GROUP, MOTOR OUTPUTS VARY.</span></li>
+      <li><span class="tr">KALİTE VE KAPASİTEYE GÖRE 25.000–66.000 TL ÖDEME YAPILARAK KURŞUN ASİT AKÜ YERİNE LFP (<span class="nocaps">LiFePO₄</span>) BATARYA ALINABİLMEKTEDİR.</span><span class="en">FOR A PAYMENT OF 25,000–66,000 TL DEPENDING ON QUALITY AND CAPACITY, AN LFP (<span class="nocaps">LiFePO₄</span>) BATTERY CAN BE FITTED INSTEAD OF THE LEAD-ACID BATTERY.</span></li>
+      <li class="n-cargo"><span class="tr">TAŞIMA KAPASİTESİ DEĞERLERİ DÜŞÜK YAZILMAKTA, ANCAK KULLANICILAR GENELLİKLE İKİ KAT FAZLA YÜK TAŞIMAKTADIR.</span><span class="en">LOAD CAPACITY FIGURES ARE STATED LOW, BUT USERS TYPICALLY CARRY TWICE AS MUCH.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section class="segment s-3wc pg">
-  <div class="seg-head">
-    <div class="seg-bar c"></div>
-    <div class="seg-title"><span class="tr">3W ELEKTRİKLİ KARGO SEGMENTİ</span><span class="en">3W ELECTRIC CARGO SEGMENT</span></div>
-    <span class="seg-tag c">3W Cargo EV</span>
-    <div class="seg-n">6 <span class="tr">model yan yana</span><span class="en">models side by side</span></div>
-  </div>
   <div class="table-wrap"><table class="cmp">
 <colgroup><col class="c-label"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"></colgroup>
 <thead><tr class="row-photo">
@@ -673,15 +667,17 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td><a class="plink" href="https://www.skyjet.com.tr/model/re-van-pro.html"><span class="tr">Ürün Sayfası →</span><span class="en">Product Page →</span></a><div class="dom">www.skyjet.com.tr</div></td>
 </tr>
 </tbody></table></div>
+  <div class="warnnote">
+    <div class="wn-head">⚠ <span class="tr">ÖNEMLİ NOTLAR</span><span class="en">IMPORTANT NOTES</span></div>
+    <ul>
+      <li><span class="tr">MOTOR GÜCÜ (WATT) DEĞERLERİ OLDUĞUNDAN DAHA KÜÇÜK YAZILMAKTADIR. ÇİN GRUBUNDA MOTOR GÜÇLERİ DEĞİŞKENDİR.</span><span class="en">MOTOR POWER (WATT) FIGURES ARE STATED LOWER THAN THEY ACTUALLY ARE. IN THE CHINESE GROUP, MOTOR OUTPUTS VARY.</span></li>
+      <li><span class="tr">KALİTE VE KAPASİTEYE GÖRE 25.000–66.000 TL ÖDEME YAPILARAK KURŞUN ASİT AKÜ YERİNE LFP (<span class="nocaps">LiFePO₄</span>) BATARYA ALINABİLMEKTEDİR.</span><span class="en">FOR A PAYMENT OF 25,000–66,000 TL DEPENDING ON QUALITY AND CAPACITY, AN LFP (<span class="nocaps">LiFePO₄</span>) BATTERY CAN BE FITTED INSTEAD OF THE LEAD-ACID BATTERY.</span></li>
+      <li class="n-cargo"><span class="tr">TAŞIMA KAPASİTESİ DEĞERLERİ DÜŞÜK YAZILMAKTA, ANCAK KULLANICILAR GENELLİKLE İKİ KAT FAZLA YÜK TAŞIMAKTADIR.</span><span class="en">LOAD CAPACITY FIGURES ARE STATED LOW, BUT USERS TYPICALLY CARRY TWICE AS MUCH.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section class="segment s-4wp pg">
-  <div class="seg-head">
-    <div class="seg-bar fp"></div>
-    <div class="seg-title"><span class="tr">4W ELEKTRİKLİ YOLCU SEGMENTİ</span><span class="en">4W ELECTRIC PASSENGER SEGMENT</span></div>
-    <span class="seg-tag fp">4W Passenger EV</span>
-    <div class="seg-n">3 <span class="tr">model yan yana</span><span class="en">models side by side</span></div>
-  </div>
   <div class="table-wrap"><table class="cmp">
 <colgroup><col class="c-label"><col class="c-model"><col class="c-model"><col class="c-model"></colgroup>
 <thead><tr class="row-photo">
@@ -761,15 +757,17 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td><a class="plink" href="https://motolux.com.tr/galeri?uid=87&lang=tr"><span class="tr">Ürün Sayfası →</span><span class="en">Product Page →</span></a><div class="dom">motolux.com.tr</div></td>
 </tr>
 </tbody></table></div>
+  <div class="warnnote">
+    <div class="wn-head">⚠ <span class="tr">ÖNEMLİ NOTLAR</span><span class="en">IMPORTANT NOTES</span></div>
+    <ul>
+      <li><span class="tr">MOTOR GÜCÜ (WATT) DEĞERLERİ OLDUĞUNDAN DAHA KÜÇÜK YAZILMAKTADIR. ÇİN GRUBUNDA MOTOR GÜÇLERİ DEĞİŞKENDİR.</span><span class="en">MOTOR POWER (WATT) FIGURES ARE STATED LOWER THAN THEY ACTUALLY ARE. IN THE CHINESE GROUP, MOTOR OUTPUTS VARY.</span></li>
+      <li><span class="tr">KALİTE VE KAPASİTEYE GÖRE 25.000–66.000 TL ÖDEME YAPILARAK KURŞUN ASİT AKÜ YERİNE LFP (<span class="nocaps">LiFePO₄</span>) BATARYA ALINABİLMEKTEDİR.</span><span class="en">FOR A PAYMENT OF 25,000–66,000 TL DEPENDING ON QUALITY AND CAPACITY, AN LFP (<span class="nocaps">LiFePO₄</span>) BATTERY CAN BE FITTED INSTEAD OF THE LEAD-ACID BATTERY.</span></li>
+      <li class="n-cargo"><span class="tr">TAŞIMA KAPASİTESİ DEĞERLERİ DÜŞÜK YAZILMAKTA, ANCAK KULLANICILAR GENELLİKLE İKİ KAT FAZLA YÜK TAŞIMAKTADIR.</span><span class="en">LOAD CAPACITY FIGURES ARE STATED LOW, BUT USERS TYPICALLY CARRY TWICE AS MUCH.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section class="segment s-4wc pg">
-  <div class="seg-head">
-    <div class="seg-bar fc"></div>
-    <div class="seg-title"><span class="tr">4W ELEKTRİKLİ KARGO SEGMENTİ</span><span class="en">4W ELECTRIC CARGO SEGMENT</span></div>
-    <span class="seg-tag fc">4W Cargo EV</span>
-    <div class="seg-n">3 <span class="tr">model yan yana</span><span class="en">models side by side</span></div>
-  </div>
   <div class="table-wrap"><table class="cmp">
 <colgroup><col class="c-label"><col class="c-model"><col class="c-model"><col class="c-model"></colgroup>
 <thead><tr class="row-photo">
@@ -849,15 +847,17 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td><a class="plink" href="https://www.skyjet.com.tr/model/t1-pro.html"><span class="tr">Ürün Sayfası →</span><span class="en">Product Page →</span></a><div class="dom">skyjet.com.tr</div></td>
 </tr>
 </tbody></table></div>
+  <div class="warnnote">
+    <div class="wn-head">⚠ <span class="tr">ÖNEMLİ NOTLAR</span><span class="en">IMPORTANT NOTES</span></div>
+    <ul>
+      <li><span class="tr">MOTOR GÜCÜ (WATT) DEĞERLERİ OLDUĞUNDAN DAHA KÜÇÜK YAZILMAKTADIR. ÇİN GRUBUNDA MOTOR GÜÇLERİ DEĞİŞKENDİR.</span><span class="en">MOTOR POWER (WATT) FIGURES ARE STATED LOWER THAN THEY ACTUALLY ARE. IN THE CHINESE GROUP, MOTOR OUTPUTS VARY.</span></li>
+      <li><span class="tr">KALİTE VE KAPASİTEYE GÖRE 25.000–66.000 TL ÖDEME YAPILARAK KURŞUN ASİT AKÜ YERİNE LFP (<span class="nocaps">LiFePO₄</span>) BATARYA ALINABİLMEKTEDİR.</span><span class="en">FOR A PAYMENT OF 25,000–66,000 TL DEPENDING ON QUALITY AND CAPACITY, AN LFP (<span class="nocaps">LiFePO₄</span>) BATTERY CAN BE FITTED INSTEAD OF THE LEAD-ACID BATTERY.</span></li>
+      <li class="n-cargo"><span class="tr">TAŞIMA KAPASİTESİ DEĞERLERİ DÜŞÜK YAZILMAKTA, ANCAK KULLANICILAR GENELLİKLE İKİ KAT FAZLA YÜK TAŞIMAKTADIR.</span><span class="en">LOAD CAPACITY FIGURES ARE STATED LOW, BUT USERS TYPICALLY CARRY TWICE AS MUCH.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section class="segment s-2w pg">
-  <div class="seg-head">
-    <div class="seg-bar s"></div>
-    <div class="seg-title"><span class="tr">2W ELEKTRİKLİ ÜST SINIF SCOOTER</span><span class="en">2W ELECTRIC PREMIUM SCOOTER</span></div>
-    <span class="seg-tag s">2W Premium Scooter EV</span>
-    <div class="seg-n">5 <span class="tr">model yan yana</span><span class="en">models side by side</span></div>
-  </div>
   <div class="table-wrap"><table class="cmp">
 <colgroup><col class="c-label"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"></colgroup>
 <thead><tr class="row-photo">
@@ -967,15 +967,17 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td><a class="plink" href="https://www.honda.com.tr/motosiklet/modeller/scooter/honda-em1-e"><span class="tr">Ürün Sayfası →</span><span class="en">Product Page →</span></a><div class="dom">www.honda.com.tr</div></td>
 </tr>
 </tbody></table></div>
+  <div class="warnnote">
+    <div class="wn-head">⚠ <span class="tr">ÖNEMLİ NOTLAR</span><span class="en">IMPORTANT NOTES</span></div>
+    <ul>
+      <li><span class="tr">MOTOR GÜCÜ (WATT) DEĞERLERİ OLDUĞUNDAN DAHA KÜÇÜK YAZILMAKTADIR. ÇİN GRUBUNDA MOTOR GÜÇLERİ DEĞİŞKENDİR.</span><span class="en">MOTOR POWER (WATT) FIGURES ARE STATED LOWER THAN THEY ACTUALLY ARE. IN THE CHINESE GROUP, MOTOR OUTPUTS VARY.</span></li>
+      <li><span class="tr">KALİTE VE KAPASİTEYE GÖRE 25.000–66.000 TL ÖDEME YAPILARAK KURŞUN ASİT AKÜ YERİNE LFP (<span class="nocaps">LiFePO₄</span>) BATARYA ALINABİLMEKTEDİR.</span><span class="en">FOR A PAYMENT OF 25,000–66,000 TL DEPENDING ON QUALITY AND CAPACITY, AN LFP (<span class="nocaps">LiFePO₄</span>) BATTERY CAN BE FITTED INSTEAD OF THE LEAD-ACID BATTERY.</span></li>
+      <li class="n-cargo"><span class="tr">TAŞIMA KAPASİTESİ DEĞERLERİ DÜŞÜK YAZILMAKTA, ANCAK KULLANICILAR GENELLİKLE İKİ KAT FAZLA YÜK TAŞIMAKTADIR.</span><span class="en">LOAD CAPACITY FIGURES ARE STATED LOW, BUT USERS TYPICALLY CARRY TWICE AS MUCH.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section class="segment s-2wl pg">
-  <div class="seg-head">
-    <div class="seg-bar l"></div>
-    <div class="seg-title"><span class="tr">2W ELEKTRİKLİ ORTA VE ALT SINIF SCOOTER</span><span class="en">2W ELECTRIC MID &amp; ENTRY-LEVEL SCOOTER</span></div>
-    <span class="seg-tag l">2W Mid &amp; Entry Scooter EV</span>
-    <div class="seg-n">5 <span class="tr">model yan yana</span><span class="en">models side by side</span></div>
-  </div>
   <div class="table-wrap"><table class="cmp">
 <colgroup><col class="c-label"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"></colgroup>
 <thead><tr class="row-photo">
@@ -1085,15 +1087,17 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 <td><a class="plink" href="https://mondialmotor.com.tr/model/ardour"><span class="tr">Ürün Sayfası →</span><span class="en">Product Page →</span></a><div class="dom">mondialmotor.com.tr</div></td>
 </tr>
 </tbody></table></div>
+  <div class="warnnote">
+    <div class="wn-head">⚠ <span class="tr">ÖNEMLİ NOTLAR</span><span class="en">IMPORTANT NOTES</span></div>
+    <ul>
+      <li><span class="tr">MOTOR GÜCÜ (WATT) DEĞERLERİ OLDUĞUNDAN DAHA KÜÇÜK YAZILMAKTADIR. ÇİN GRUBUNDA MOTOR GÜÇLERİ DEĞİŞKENDİR.</span><span class="en">MOTOR POWER (WATT) FIGURES ARE STATED LOWER THAN THEY ACTUALLY ARE. IN THE CHINESE GROUP, MOTOR OUTPUTS VARY.</span></li>
+      <li><span class="tr">KALİTE VE KAPASİTEYE GÖRE 25.000–66.000 TL ÖDEME YAPILARAK KURŞUN ASİT AKÜ YERİNE LFP (<span class="nocaps">LiFePO₄</span>) BATARYA ALINABİLMEKTEDİR.</span><span class="en">FOR A PAYMENT OF 25,000–66,000 TL DEPENDING ON QUALITY AND CAPACITY, AN LFP (<span class="nocaps">LiFePO₄</span>) BATTERY CAN BE FITTED INSTEAD OF THE LEAD-ACID BATTERY.</span></li>
+      <li class="n-cargo"><span class="tr">TAŞIMA KAPASİTESİ DEĞERLERİ DÜŞÜK YAZILMAKTA, ANCAK KULLANICILAR GENELLİKLE İKİ KAT FAZLA YÜK TAŞIMAKTADIR.</span><span class="en">LOAD CAPACITY FIGURES ARE STATED LOW, BUT USERS TYPICALLY CARRY TWICE AS MUCH.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section class="segment s-smt pg">
-  <div class="seg-head">
-    <div class="seg-bar sm"></div>
-    <div class="seg-title"><span class="tr">SUPERMOTO MOTOSİKLET PAZARI</span><span class="en">SUPERMOTO MOTORCYCLE MARKET</span></div>
-    <span class="seg-tag sm">Supermoto</span>
-    <div class="seg-n">5 <span class="tr">model yan yana</span><span class="en">models side by side</span></div>
-  </div>
   <div class="table-wrap"><table class="cmp">
 <colgroup><col class="c-label"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"></colgroup>
 <thead><tr class="row-photo">
@@ -1194,12 +1198,6 @@ ul.pl li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px
 </section>
 
 <section class="segment s-dul">
-  <div class="seg-head">
-    <div class="seg-bar du"></div>
-    <div class="seg-title"><span class="tr">DUAL SINIFI MOTOSİKLET PAZARI</span><span class="en">DUAL-CLASS MOTORCYCLE MARKET</span></div>
-    <span class="seg-tag du">Dual</span>
-    <div class="seg-n">8 <span class="tr">model yan yana</span><span class="en">models side by side</span></div>
-  </div>
   <div class="table-wrap"><table class="cmp">
 <colgroup><col class="c-label"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"><col class="c-model"></colgroup>
 <thead><tr class="row-photo">
